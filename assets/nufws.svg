@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 64" width="84" height="64">
+  <defs>
+    <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A00"/>
+      <stop offset="1" stop-color="#FFC234"/>
+    </linearGradient>
+  </defs>
+  <!-- Monograma NF -->
+  <text x="2" y="50" font-family="Manrope, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-2" fill="url(#nf)">NF</text>
+  <!-- arco (onda) -->
+  <path d="M70 24 a18 18 0 0 1 0 24" fill="none" stroke="url(#nf)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M64 30 a11 11 0 0 1 0 12" fill="none" stroke="url(#nf)" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="314" viewBox="0 0 164 314">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0D10"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="22%" r="60%">
+      <stop offset="0" stop-color="#C9A227" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C9A227" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8B84E"/>
+      <stop offset="1" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="164" height="314" fill="url(#bg)"/>
+  <rect width="164" height="314" fill="url(#glow)"/>
+  <rect x="0" y="0" width="164" height="3" fill="url(#gold)"/>
+  <!-- brasão/leão estilizado (placeholder dourado; troque pela arte do leão real ao exportar) -->
+  <g transform="translate(82,118)">
+    <path d="M0,-44 L40,-26 V8 C40,34 22,52 0,60 C-22,52 -40,34 -40,8 V-26 Z"
+          fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <text x="0" y="22" font-family="Georgia, serif" font-size="44" font-weight="700"
+          fill="url(#gold)" text-anchor="middle">NF</text>
+  </g>
+  <text x="82" y="232" font-family="Manrope, Segoe UI, sans-serif" font-size="20" font-weight="800"
+        fill="#F5F2EA" text-anchor="middle">NuFws</text>
+  <text x="82" y="256" font-family="Manrope, Segoe UI, sans-serif" font-size="20" font-weight="800"
+        fill="#C9A227" text-anchor="middle">Furtado</text>
+  <text x="82" y="280" font-family="Segoe UI, sans-serif" font-size="8" letter-spacing="3"
+        fill="#7D766C" text-anchor="middle">ADVOCACIA TRABALHISTA</text>
+</svg>

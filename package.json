@@ -1,0 +1,45 @@
+{
+  "name": "nufws-furtado",
+  "version": "1.0.0",
+  "description": "NuFws Furtado — workspace jurídico trabalhista: navegador dos sistemas, copiloto de IA, prazos, agenda e automação em lote.",
+  "author": "NuFws",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.nufws.furtado",
+    "productName": "NuFws Furtado",
+    "artifactName": "${productName} Setup.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "splash.html",
+      "styles.css",
+      "lib/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NuFws Furtado",
+      "uninstallDisplayName": "NuFws Furtado",
+      "runAfterFinish": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

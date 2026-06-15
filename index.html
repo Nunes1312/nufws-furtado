@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NuFws Furtado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell" id="app">
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <div class="tb-brand">
+        <img src="assets/nufws.svg" alt="" onerror="this.style.display='none'" />
+        <span class="nm">NuFws <b>Furtado</b></span>
+      </div>
+      <div class="tb-search">
+        <span class="ic" data-icon="search" data-size="16"></span>
+        <input id="topSearch" placeholder="Buscar sistema ou colar endereço…" />
+        <span class="kbd">Enter</span>
+      </div>
+      <div class="tb-right">
+        <button class="icon-btn" id="togglePanel" title="Mostrar/ocultar painel"><span class="ic" data-icon="panel-right"></span></button>
+        <div class="tb-notif" title="Notificações"><span class="ic" data-icon="bell" data-size="18"></span> Notificações</div>
+        <div class="tb-user"><span class="av ic" data-icon="user" data-size="16"></span><span class="nm" id="userName">Conta<small>Advogado</small></span></div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- ===== SIDEBAR ===== -->
+      <nav class="sidebar" id="rail">
+        <button class="rail-toggle" id="railToggle" title="Expandir / recolher menu"><span class="ic" data-icon="more"></span></button>
+        <div class="side-cap">Trabalho</div>
+        <button class="rail-btn active" data-sec="inicio" title="Início"><span class="ic" data-icon="home"></span><span class="lbl">Início</span></button>
+        <button class="rail-btn" data-sec="navegacao" title="Navegação"><span class="ic" data-icon="compass"></span><span class="lbl">Navegação</span></button>
+        <button class="rail-btn" data-sec="analise" title="Análise"><span class="ic" data-icon="search"></span><span class="lbl">Análise</span></button>
+        <button class="rail-btn" data-sec="lote" title="Vários processos"><span class="ic" data-icon="layers"></span><span class="lbl">Vários processos</span></button>
+        <button class="rail-btn" data-sec="prazos" title="Prazos"><span class="ic" data-icon="calendar"></span><span class="lbl">Prazos</span></button>
+        <button class="rail-btn" data-sec="agenda" title="Agenda"><span class="ic" data-icon="clock"></span><span class="lbl">Agenda</span></button>
+        <button class="rail-btn" data-sec="ia" title="IA Jurídica"><span class="ic" data-icon="sparkles"></span><span class="lbl">IA Jurídica</span></button>
+        <div class="side-cap">Gestão</div>
+        <button class="rail-btn" disabled title="Em breve"><span class="ic" data-icon="briefcase"></span><span class="lbl">Processos</span><span class="soon">em breve</span></button>
+        <button class="rail-btn" disabled title="Em breve"><span class="ic" data-icon="folder"></span><span class="lbl">Documentos</span><span class="soon">em breve</span></button>
+        <button class="rail-btn" disabled title="Em breve"><span class="ic" data-icon="users"></span><span class="lbl">Clientes</span><span class="soon">em breve</span></button>
+        <span class="rail-spacer"></span>
+        <div class="side-cap">Sistema</div>
+        <button class="rail-btn" data-sec="personalizar" title="Personalização"><span class="ic" data-icon="sliders"></span><span class="lbl">Personalização</span></button>
+        <button class="rail-btn" id="openSettings" title="Configurações"><span class="ic" data-icon="settings"></span><span class="lbl">Configurações</span></button>
+        <button class="rail-btn" data-sec="navegacao" title="Central de Sistemas"><span class="ic" data-icon="grid"></span><span class="lbl">Central de Sistemas</span></button>
+      </nav>
+
+      <!-- ===== CENTRO ===== -->
+      <div class="center" id="center">
+
+        <!-- PANE: Navegação -->
+        <section class="center-pane active" data-sec="navegacao">
+          <div class="c-head">
+            <h1><span class="ic" data-icon="compass" data-size="20"></span> Navegação Judicial</h1>
+            <p>Acesse e gerencie os sistemas jurídicos em um só lugar.</p>
+          </div>
+          <div class="tabbar" id="tabbar"><button class="tab-new" id="newTab" title="Nova aba"><span class="ic" data-icon="plus" data-size="15"></span> Nova aba</button></div>
+          <div class="urlbar">
+            <div class="nav-btns">
+              <button class="icon-btn" id="back" title="Voltar"><span class="ic" data-icon="chevron-left"></span></button>
+              <button class="icon-btn" id="fwd" title="Avançar"><span class="ic" data-icon="chevron-right"></span></button>
+              <button class="icon-btn" id="reload" title="Recarregar"><span class="ic" data-icon="refresh"></span></button>
+            </div>
+            <div class="ub-input"><span class="ic" data-icon="lock" data-size="14"></span><input id="url" placeholder="endereço do sistema…" /></div>
+            <button class="icon-btn" id="favStar" title="Favoritar"><span class="ic" data-icon="star"></span></button>
+            <button class="icon-btn" id="btnExternal" title="Abrir no navegador externo"><span class="ic" data-icon="external-link"></span></button>
+            <button class="icon-btn" id="btnFull" title="Tela cheia do navegador"><span class="ic" data-icon="maximize"></span></button>
+          </div>
+          <div class="loadbar" id="loadbar"></div>
+          <div class="sysbar" id="favbar"><span class="lab">Central de sistemas</span></div>
+          <div class="frame"><div class="views" id="webviews"></div></div>
+
+          <div class="foco">
+            <div class="fc num"><span class="k">Processo em foco</span><span class="v" id="focoNum">—</span></div>
+            <div class="fc"><span class="k">Reclamante</span><span class="v" id="focoReclamante">—</span></div>
+            <div class="fc"><span class="k">Reclamada</span><span class="v" id="focoReclamada">—</span></div>
+            <div class="fc"><span class="k">Vara / Órgão</span><span class="v" id="focoVara">—</span></div>
+            <div class="sp"></div>
+            <button class="btn btn-secondary btn-sm" id="verDetalhes">Ver detalhes</button>
+          </div>
+          <div class="acoes">
+            <button class="btn btn-secondary" id="acCalc"><span class="ic" data-icon="calendar" data-size="15"></span> Calcular prazo</button>
+            <button class="btn btn-secondary" id="acCapturar"><span class="ic" data-icon="clipboard" data-size="15"></span> Capturar dados</button>
+            <button class="btn btn-secondary" id="acAnalisar"><span class="ic" data-icon="sparkles" data-size="15"></span> Analisar com IA</button>
+            <button class="btn btn-secondary" id="acAnotar" disabled title="Em breve"><span class="ic" data-icon="edit" data-size="15"></span> Criar anotação</button>
+            <button class="btn btn-secondary" id="acAgenda"><span class="ic" data-icon="clock" data-size="15"></span> Adicionar à agenda</button>
+            <button class="btn btn-secondary" id="acNovaAba"><span class="ic" data-icon="external-link" data-size="15"></span> Abrir em nova aba</button>
+          </div>
+        </section>
+
+        <!-- PANE: Início -->
+        <section class="center-pane" data-sec="inicio" style="overflow-y:auto;padding:20px">
+          <div class="hero">
+            <span class="hero-badge"><span class="ic" data-icon="scale" data-size="14"></span> Advocacia Trabalhista</span>
+            <h1>Bem-vindo de volta.</h1>
+            <p>Acesse os sistemas jurídicos, analise processos e gerencie prazos — tudo em um só aplicativo.</p>
+            <button class="btn btn-primary" data-sec-go="navegacao">Abrir navegação judicial</button>
+          </div>
+          <div class="grid-cards">
+            <button class="big-card" data-sec-go="navegacao"><span class="ic" data-icon="compass" data-size="22"></span><span class="bc-t">Navegação Judicial</span><span class="bc-d">PJe, TST, Jusbrasil, Escavador e mais.</span></button>
+            <button class="big-card" data-sec-go="analise"><span class="ic" data-icon="search" data-size="22"></span><span class="bc-t">Analisar processo</span><span class="bc-d">Resumo, leitura profunda e prazos.</span></button>
+            <button class="big-card" data-sec-go="prazos"><span class="ic" data-icon="calendar" data-size="22"></span><span class="bc-t">Prazos</span><span class="bc-d">Calcular em dias úteis e lançar na agenda.</span></button>
+            <button class="big-card" data-sec-go="lote"><span class="ic" data-icon="layers" data-size="22"></span><span class="bc-t">Vários processos</span><span class="bc-d">Planilha, prazos ou resumo em lote.</span></button>
+            <button class="big-card" data-sec-go="ia"><span class="ic" data-icon="sparkles" data-size="22"></span><span class="bc-t">IA Jurídica</span><span class="bc-d">Peça e o copiloto executa as ações.</span></button>
+          </div>
+        </section>
+
+        <!-- PANE: Análise -->
+        <section class="center-pane" data-sec="analise" style="overflow-y:auto;padding:20px">
+          <div class="c-head" style="padding:0 0 14px"><h1><span class="ic" data-icon="search" data-size="20"></span> Análise do processo</h1><p>Use o processo aberto na Navegação como base.</p></div>
+          <div style="max-width:760px">
+            <div class="block">
+              <button id="analisar" class="btn btn-primary btn-block">Analisar o processo aberto</button>
+              <label class="check"><input type="checkbox" id="leituraProfunda" checked /> Leitura profunda (abre cada documento)</label>
+              <label class="check"><input type="checkbox" id="ocrAtivo" /> OCR em PDF escaneado (modo API, mais lento)</label>
+            </div>
+            <div class="block">
+              <label>Ou diga sua intenção</label>
+              <textarea id="intencao" rows="3" placeholder="resuma e destaque prazos · entre na contestação · gere uma réplica · abra a ata de audiência"></textarea>
+              <button id="executar" class="btn btn-primary btn-block">Executar</button>
+            </div>
+            <div class="block">
+              <div class="title row between"><span><span class="ic" data-icon="file-text" data-size="15"></span> <span id="resultTitle">Resultado</span></span> <button id="copiar" class="btn btn-ghost btn-sm">Copiar</button></div>
+              <div id="resultado" class="resultado" contenteditable="true" spellcheck="false"></div>
+            </div>
+            <div class="block"><div class="title"><span class="ic" data-icon="file-text" data-size="15"></span> Registro</div><div id="log" class="log"></div></div>
+          </div>
+        </section>
+
+        <!-- PANE: Lote -->
+        <section class="center-pane" data-sec="lote" style="overflow-y:auto;padding:20px">
+          <div class="c-head" style="padding:0 0 14px"><h1><span class="ic" data-icon="layers" data-size="20"></span> Vários processos de uma vez</h1></div>
+          <div style="max-width:760px">
+            <div class="step">
+              <div class="step-h"><span class="n">1</span> O que você quer fazer?</div>
+              <div class="cards" id="loteCards">
+                <button class="card-opt sel" data-wf="extracao"><span class="ic" data-icon="table" data-size="22"></span><span><span class="t">Montar uma planilha</span><br><span class="d">Extrai dados dos processos para uma tabela/Excel.</span></span></button>
+                <button class="card-opt" data-wf="monitor"><span class="ic" data-icon="clock" data-size="22"></span><span><span class="t">Ver os prazos</span><br><span class="d">Lista prazos em aberto, do mais urgente ao menos.</span></span></button>
+                <button class="card-opt" data-wf="triagem"><span class="ic" data-icon="file-text" data-size="22"></span><span><span class="t">Resumir cada processo</span><br><span class="d">Um resumo curto de triagem por processo.</span></span></button>
+              </div>
+            </div>
+            <div class="step"><div class="step-h"><span class="n">2</span> Cole os processos (um por linha)</div>
+              <textarea id="loteItens" rows="5" placeholder="Cole o link de cada processo, ou o número:&#10;https://pje.trt4.jus.br/...&#10;0020133-10.2023.5.04.0232"></textarea></div>
+            <div class="step" id="loteCamposBlock"><div class="step-h"><span class="n">3</span> Quais informações quer na planilha?</div>
+              <div class="fields-grid">
+                <label class="check"><input type="checkbox" value="numero" checked /> Número</label>
+                <label class="check"><input type="checkbox" value="reclamante" checked /> Reclamante</label>
+                <label class="check"><input type="checkbox" value="reclamada" checked /> Reclamada</label>
+                <label class="check"><input type="checkbox" value="valorCausa" checked /> Valor da causa</label>
+                <label class="check"><input type="checkbox" value="orgao" /> Vara / órgão</label>
+                <label class="check"><input type="checkbox" value="classe" /> Classe</label>
+                <label class="check"><input type="checkbox" value="fase" checked /> Fase atual</label>
+                <label class="check"><input type="checkbox" value="ultimoAndamento" checked /> Último andamento</label>
+                <label class="check"><input type="checkbox" value="proximoPrazo" /> Prazo em aberto</label>
+              </div></div>
+            <label class="check"><input type="checkbox" id="loteLerDocs" /> Ler também o texto da tela (mais lento, mais preciso)</label>
+            <div id="loteAviso" class="alert warn" hidden style="margin:8px 0"><span class="ic" data-icon="clock" data-size="15"></span> Os prazos são estimativas para triagem — confirme cada um no PJe.</div>
+            <div class="row gap" style="margin:12px 0">
+              <button id="rodarLote" class="btn btn-primary grow">Começar</button>
+              <button id="pararLote" class="btn btn-danger" disabled>Parar</button>
+              <button id="baixarCsv" class="btn btn-secondary" disabled>Planilha</button>
+            </div>
+            <div id="loteProgresso" class="muted"></div>
+            <div id="loteLog" class="log" style="max-height:110px"></div>
+            <div id="loteTabela" class="tabela-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PANE: Personalização -->
+        <section class="center-pane" data-sec="personalizar" style="overflow-y:auto;padding:20px">
+          <div class="c-head" style="padding:0 0 14px"><h1><span class="ic" data-icon="sliders" data-size="20"></span> Personalização</h1></div>
+          <div style="max-width:620px">
+            <div class="block">
+              <div class="title">Barra de navegação</div>
+              <label>Posição da barra</label>
+              <div class="radios"><label><input type="radio" name="navPos" value="left" checked /> Esquerda</label><label><input type="radio" name="navPos" value="right" /> Direita</label></div>
+              <label class="check"><input type="checkbox" id="navExpandedPref" /> Manter expandida (mostrar os nomes)</label>
+              <label class="check"><input type="checkbox" id="webLeftPref" /> Web à esquerda (sidebar e painel à direita)</label>
+            </div>
+            <div class="block"><div class="title">Atalhos de teclado</div><div id="atalhosList"></div>
+              <small class="muted">Clique em “Definir”, depois tecle a combinação (ex.: Alt+1). “Limpar” remove.</small></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- divisor arrastável (ajusta a área de navegação x painel) -->
+      <div class="resizer" id="rpResizer" title="Arraste para ajustar"></div>
+
+      <!-- ===== PAINEL DIREITO ===== -->
+      <aside class="rightpanel" id="rightpanel">
+        <div class="rp-head">
+          <h2><span class="ic" data-icon="calendar" data-size="17"></span> Prazo &amp; Agenda</h2>
+          <button class="icon-btn" id="rpCollapse" title="Recolher painel"><span class="ic" data-icon="chevron-right"></span></button>
+        </div>
+        <div class="rp-tabs">
+          <button class="rp-tab active" data-rt="prazo">Prazo</button>
+          <button class="rp-tab" data-rt="agenda">Agenda</button>
+          <button class="rp-tab" data-rt="ia">IA</button>
+          <button class="rp-tab" data-rt="anotacoes" disabled title="Em breve">Anotações</button>
+          <button class="rp-tab" data-rt="tarefas" disabled title="Em breve">Tarefas</button>
+        </div>
+        <div class="rp-body">
+          <!-- Prazo -->
+          <div class="rp-pane active" data-rt="prazo">
+            <div class="grid2">
+              <div class="col"><label>Data da intimação</label><input type="date" id="dataIntimacao" /></div>
+              <div class="col"><label>Tipo de prazo</label><select id="tipoPrazo"><option value="uteis">Dias úteis</option><option value="corridos">Dias corridos</option></select></div>
+              <div class="col"><label>Quantidade de dias</label><input type="number" id="diasPrazo" value="8" min="1" /></div>
+              <div class="col"><label>Considerar feriados</label><select id="considerarFeriados"><option>Nacionais e estaduais</option><option>Somente nacionais</option></select></div>
+            </div>
+            <button id="calcPrazo" class="btn btn-primary btn-block" style="margin-top:4px">Calcular prazo</button>
+            <div id="prazoBox" class="prazo-result" hidden></div>
+            <div class="row gap" style="margin-top:10px">
+              <button id="enviarAgenda" class="btn btn-secondary grow" disabled><span class="ic" data-icon="calendar" data-size="14"></span> Adicionar à agenda</button>
+            </div>
+            <div class="row gap" style="margin-top:8px">
+              <button id="criarLembrete" class="btn btn-ghost btn-sm" disabled title="Em breve"><span class="ic" data-icon="bell" data-size="14"></span> Criar lembrete</button>
+              <button id="baixarIcs" class="btn btn-ghost btn-sm" disabled><span class="ic" data-icon="download" data-size="14"></span> Exportar .ics</button>
+              <button id="copiarPrazo" class="btn btn-ghost btn-sm" disabled><span class="ic" data-icon="copy" data-size="14"></span> Copiar</button>
+            </div>
+            <small id="agendaMsg" class="muted"></small>
+            <div class="section-title">Próximos prazos</div>
+            <div id="proximosPrazos" class="prazo-list"></div>
+          </div>
+          <!-- Agenda -->
+          <div class="rp-pane" data-rt="agenda">
+            <div class="block" style="margin:0">
+              <div class="title"><span class="ic" data-icon="user" data-size="15"></span> Responsável</div>
+              <label>Advogado(a)</label>
+              <select id="advogado"></select>
+              <small class="muted">Defina um prazo na aba “Prazo” e lance aqui na agenda do responsável.</small>
+            </div>
+            <div class="empty-state" id="agendaHint"><span class="ic" data-icon="calendar" data-size="26"></span><div>Calcule um prazo para habilitar o lançamento.</div></div>
+          </div>
+          <!-- IA -->
+          <div class="rp-pane" data-rt="ia">
+            <div class="row between" style="margin-bottom:8px">
+              <span class="muted">Analisar · calcular prazo · lançar na agenda</span>
+              <button id="chatClear" class="btn btn-ghost btn-sm">Limpar</button>
+            </div>
+            <div id="chat" class="chatbox"></div>
+            <div class="chat-row"><input id="chatInput" placeholder="Ex.: analise o processo aberto…" /><button id="chatSend" class="icon-btn" title="Enviar"><span class="ic" data-icon="send" data-size="18"></span></button></div>
+            <div class="block" id="extBlock" hidden style="margin-top:10px">
+              <div class="title"><span class="ic" data-icon="cpu" data-size="15"></span> IA externa (faça login uma vez)</div>
+              <small class="muted">Logue na IA escolhida; depois o app usa esta aba.</small>
+              <webview id="aiview" partition="persist:ai" allowpopups class="aiview"></webview>
+            </div>
+          </div>
+          <div class="rp-pane" data-rt="anotacoes"><div class="empty-state"><span class="ic" data-icon="edit" data-size="26"></span><div>Anotações por processo — em breve.</div></div></div>
+          <div class="rp-pane" data-rt="tarefas"><div class="empty-state"><span class="ic" data-icon="clipboard" data-size="26"></span><div>Tarefas e checklist — em breve.</div></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CONFIGURAÇÕES ===== -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="modal wide">
+      <h2><span class="ic" data-icon="settings" data-size="18"></span> Configurações</h2>
+      <label>Motor de IA</label>
+      <div class="radios"><label><input type="radio" name="aiMode" value="api" checked /> API (chave)</label><label><input type="radio" name="aiMode" value="external" /> Sem API (aba interna)</label></div>
+      <div id="apiCfg">
+        <label>Provedor (API)</label>
+        <select id="apiProvider"><option value="claude">Claude (Anthropic)</option><option value="openai">OpenAI</option></select>
+        <div data-prov="claude"><label>Chave Anthropic</label><input type="password" id="claudeKey" placeholder="sk-ant-..." /><input type="text" id="claudeModel" placeholder="claude-opus-4-8" /></div>
+        <div data-prov="openai" hidden><label>Chave OpenAI</label><input type="password" id="openaiKey" placeholder="sk-..." /><input type="text" id="openaiModel" placeholder="gpt-4o" /></div>
+      </div>
+      <div id="extCfg" hidden><label>Aba interna de IA</label><select id="extProvider"><option value="claude">Claude.ai</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select></div>
+      <div class="divider"></div>
+      <label>Prompt do resumo (editável)</label><textarea id="resumoPrompt" rows="4" placeholder="(deixe vazio para usar o padrão)"></textarea>
+      <label>Advogados (um por linha)</label><textarea id="advogados" rows="3" placeholder="Dra. Fulana de Tal&#10;Dr. Beltrano"></textarea>
+      <label>Regras de atribuição (advogado/prazo) — opcional</label><textarea id="regrasAtribuicao" rows="2" placeholder="Ex.: Acidente de trabalho para a Dra. Ana. Agendar 3 dias úteis antes do prazo."></textarea>
+      <label>Template de busca por número (lote) — use {numero}</label><input type="text" id="buscaTemplate" placeholder="https://pje.trt4.jus.br/consultaprocessual/...{numero}..." />
+      <div class="divider"></div>
+      <div class="title"><span class="ic" data-icon="calendar" data-size="15"></span> Google Agenda</div>
+      <label>Client ID (Google Cloud)</label><input type="text" id="googleClientId" placeholder="...apps.googleusercontent.com" />
+      <label>Client Secret</label><input type="password" id="googleClientSecret" placeholder="GOCSPX-..." />
+      <div class="row gap"><button id="btnGoogleConectar" class="btn btn-secondary">Conectar Google</button><span id="googleStatus" class="muted" style="align-self:center">não conectado</span></div>
+      <label>Agenda</label><select id="googleAgenda"><option value="">(conecte primeiro)</option></select>
+      <div class="row gap"><div class="col grow"><label>Lembrete (min antes)</label><input type="number" id="googleLembrete" value="1440" min="0" /></div><div class="col grow"><label>Webhook (alternativa ao OAuth)</label><input type="text" id="agendaWebhook" placeholder="https://...exec" /></div></div>
+      <div class="row between" style="margin-top:16px"><button id="closeSettings" class="btn btn-ghost">Cancelar</button><button id="saveSettings" class="btn btn-primary">Salvar</button></div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CERTIFICADO ===== -->
+  <div class="overlay" id="certOverlay">
+    <div class="modal"><h2><span class="ic" data-icon="lock" data-size="18"></span> Selecione o certificado</h2>
+      <p class="muted">O PJe pediu um certificado de cliente. Escolha o seu (token A3 ou A1):</p><div id="certList"></div></div>
+  </div>
+
+  <script src="lib/icons.js"></script>
+  <script src="lib/prazos.js"></script>
+  <script src="lib/pje-read.js"></script>
+  <script src="lib/ai-external.js"></script>
+  <script src="lib/agenda.js"></script>
+  <script src="lib/agent.js"></script>
+  <script src="lib/ocr.js"></script>
+  <script src="lib/planilha.js"></script>
+  <script src="lib/workflows.js"></script>
+  <script src="lib/orquestrador.js"></script>
+  <script src="lib/copilot.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
