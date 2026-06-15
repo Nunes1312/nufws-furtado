@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>NuFws Furtado — Esqueleto editável</title>
+<!-- ================================================================
+  ESQUELETO 100% EDITÁVEL — arquivo único, sem dependências.
+  Edite à vontade (cores, tamanhos, posições, textos). Quando terminar,
+  me mande este arquivo (ou diga o que mudou) que eu aplico no app real.
+  - Arraste as DIVISÓRIAS (entre as áreas) para ajustar tamanhos.
+  - Use a barra "SANDBOX" no topo para testar variações de layout.
+  - A "Área do navegador" é só um placeholder (no app real abre o PJe etc.).
+================================================================= -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+:root{
+  --bg:#050608; --bg2:#090B0F; --panel:#10141B; --card:#151A23; --hover:#1B222D;
+  --line:rgba(255,255,255,.07); --txt:#F5F2EA; --txt2:#B8B0A3; --txt3:#7D766C;
+  --gold:#C9A227; --gold-h:#D8B84E; --gold-d:#7A5B12;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:16px; --r-sm:12px;
+  --sh:0 1px 2px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.6);
+  --sidew:230px; --panelw:380px;        /* << TAMANHOS AJUSTÁVEIS */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Inter",system-ui,sans-serif;font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Manrope",sans-serif;margin:0;letter-spacing:-.02em}
+.ic{display:inline-flex;width:18px;height:18px}
+.ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* SANDBOX bar (só para você testar — eu removo no app real) */
+.sandbox{display:flex;gap:8px;align-items:center;background:#11131a;border-bottom:1px solid var(--line);padding:7px 12px;font-size:12px;color:var(--txt2)}
+.sandbox b{color:var(--gold);font-family:Manrope}
+.sandbox button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font-family:inherit;font-size:12px}
+.sandbox button:hover{border-color:var(--gold-d);color:var(--gold)}
+
+.shell{display:grid;grid-template-rows:auto 1fr;height:calc(100vh - 39px)}
+/* Topbar */
+.topbar{display:flex;align-items:center;gap:16px;height:56px;padding:0 18px;background:rgba(9,11,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope;font-weight:700;font-size:15px;min-width:200px}
+.brand .lion{width:28px;height:30px;border-radius:7px;background:radial-gradient(circle at 30% 30%,var(--gold-h),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#1c1607;font-weight:800;font-size:13px}
+.brand b{color:var(--gold)}
+.search{flex:1;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;height:38px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 8px 0 14px;transition:border-color var(--ease),box-shadow var(--ease)}
+.search:focus-within{border-color:rgba(201,162,39,.45);box-shadow:0 0 0 3px rgba(201,162,39,.09)}
+.search input{flex:1;background:none;border:0;color:var(--txt);font-family:inherit;font-size:13px;outline:none}
+.search .kbd{font-size:10px;color:var(--txt3);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.tbright{display:flex;align-items:center;gap:16px;min-width:200px;justify-content:flex-end;color:var(--txt2);font-size:12px}
+.avatar{width:30px;height:30px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+
+/* Corpo */
+.body{display:flex;min-height:0}
+.body.panel-left .panel{order:-1;border-left:0;border-right:1px solid var(--line)}
+.body.panel-left .rz-panel{order:-1}
+
+/* Sidebar */
+.sidebar{width:var(--sidew);flex:none;background:var(--bg2);border-right:1px solid var(--line);padding:12px 10px;overflow-y:auto;transition:width var(--ease)}
+.body.compact .sidebar{width:62px}
+.body.compact .lbl,.body.compact .cap,.body.compact .soon{display:none}
+.body.compact .nav{justify-content:center;padding-right:0}
+.cap{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3);padding:14px 12px 7px;font-weight:700}
+.nav{display:flex;align-items:center;gap:13px;height:44px;border-radius:12px;color:var(--txt2);cursor:pointer;padding:0 12px;transition:all var(--ease);position:relative}
+.nav .ic{flex:none}
+.nav .lbl{font-size:12.5px;font-weight:600}
+.nav:hover{background:var(--hover);color:var(--txt)}
+.nav.active{background:linear-gradient(90deg,rgba(201,162,39,.16),rgba(201,162,39,.03));color:var(--gold)}
+.nav.active::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:0 4px 4px 0;background:var(--gold);box-shadow:0 0 10px rgba(201,162,39,.5)}
+.nav.soon-item{opacity:.4;cursor:default}
+.soon{margin-left:auto;font-size:8.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--txt3)}
+
+/* Divisórias (resizers) */
+.rz{width:8px;flex:none;cursor:col-resize;position:relative}
+.rz::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%);background:var(--line);transition:.15s var(--ease)}
+.rz:hover::after,.rz.drag::after{width:3px;background:var(--gold);box-shadow:0 0 10px rgba(201,162,39,.5)}
+
+/* Centro (navegação) */
+.center{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg);padding:0 0 16px}
+.chead{padding:18px 22px 10px}
+.chead h1{font-size:20px;display:flex;gap:10px;align-items:center}
+.chead h1 .ic{color:var(--gold)}
+.chead p{color:var(--txt2);margin-top:5px}
+.tabs{display:flex;gap:4px;padding:0 22px}
+.tab{padding:9px 14px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--bg2);color:var(--txt3);font-size:12px;cursor:pointer}
+.tab.active{background:var(--card);color:var(--txt)}
+.urlbar{display:flex;align-items:center;gap:9px;margin:0 22px;padding:8px 11px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ub{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:34px;color:var(--txt2);font-size:12px}
+.iconbtn{width:34px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--txt2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.iconbtn:hover{color:var(--gold);background:var(--hover)}
+.sysbar{display:flex;gap:9px;margin:12px 22px 0;overflow-x:auto;align-items:center}
+.sysbar .lab{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);font-weight:700;white-space:nowrap}
+.sys{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--txt2);border-radius:999px;padding:7px 14px;font-size:11.5px;cursor:pointer;white-space:nowrap;transition:.15s var(--ease);box-shadow:var(--sh)}
+.sys:hover{color:var(--gold);border-color:var(--gold-d);transform:translateY(-1px)}
+.sys .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(201,162,39,.6)}
+/* Área do navegador (placeholder) */
+.webwrap{flex:1;min-height:0;display:flex;flex-direction:column;margin:14px 22px 0}
+.web{flex:1;min-height:140px;border:1px solid var(--line);border-radius:var(--r);background:repeating-linear-gradient(45deg,#0d1117,#0d1117 14px,#0b0f15 14px,#0b0f15 28px);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;color:var(--txt3);text-align:center;position:relative;overflow:hidden}
+.web .tag{background:rgba(5,6,8,.7);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.rz-v{height:8px;cursor:row-resize;position:relative;margin:0 0}
+.rz-v::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;transform:translateY(-50%);background:var(--line);transition:.15s}
+.rz-v:hover::after,.rz-v.drag::after{height:3px;background:var(--gold);box-shadow:0 0 10px rgba(201,162,39,.5)}
+.foco{display:flex;gap:28px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);height:var(--bottomh,auto)}
+.foco .k{font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--txt3);font-weight:700}
+.foco .v{font-size:12.5px;margin-top:3px}
+.foco .v.g{color:var(--gold);font-weight:700}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 22px 0}
+
+/* Painel direito (Prazo & Agenda) */
+.panel{width:var(--panelw);flex:none;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;transition:width var(--ease)}
+.phead{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.phead h2{font-size:16px;display:flex;align-items:center;gap:10px;flex:1}
+.phead h2 .ic{color:var(--gold)}
+.ptabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line)}
+.ptab{background:none;border:0;color:var(--txt3);padding:10px 12px;font-size:12px;font-weight:600;cursor:pointer;position:relative;font-family:inherit}
+.ptab.active{color:var(--gold)}
+.ptab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--gold);border-radius:2px}
+.pbody{flex:1;overflow-y:auto;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+label{font-size:11px;color:var(--txt2);font-weight:600;display:block;margin:5px 0 6px}
+input,select{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;margin-bottom:10px}
+input:focus,select:focus{outline:none;border-color:var(--gold-d);box-shadow:0 0 0 3px rgba(201,162,39,.10)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:.16s var(--ease)}
+.btn-primary{background:linear-gradient(180deg,var(--gold-h),var(--gold));color:#1c1607;border-color:var(--gold-d);box-shadow:0 8px 20px -8px rgba(201,162,39,.5);width:100%}
+.btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-sec{background:var(--card);color:var(--txt);border-color:var(--line);width:100%}
+.btn-sec:hover{border-color:var(--gold-d);transform:translateY(-1px)}
+.btn-ghost{background:none;color:var(--txt2)}
+.result{text-align:center;background:radial-gradient(120% 130% at 50% -20%,rgba(201,162,39,.12),transparent 60%);background-color:var(--bg);border:1px solid var(--gold-d);border-radius:var(--r);padding:18px;margin-top:12px}
+.result .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);font-weight:700}
+.result .big{font-size:30px;font-weight:800;color:var(--gold);font-family:Manrope;margin:6px 0}
+.sectitle{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);font-weight:700;margin:20px 0 10px}
+.empty{text-align:center;color:var(--txt3);padding:24px;border:1px dashed var(--line);border-radius:12px}
+.row{display:flex;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ===== BARRA SANDBOX (apenas para você testar — não vai pro app) ===== -->
+<div class="sandbox">
+  <b>SANDBOX</b> · edite à vontade ·
+  <button onclick="document.getElementById('body').classList.toggle('panel-left')">Painel: esquerda/direita</button>
+  <button onclick="document.getElementById('body').classList.toggle('compact')">Sidebar: ícones/nomes</button>
+  <button onclick="document.documentElement.style.setProperty('--sidew','230px');document.documentElement.style.setProperty('--panelw','380px')">Resetar tamanhos</button>
+  <span style="margin-left:auto;color:var(--txt3)">arraste as divisórias douradas para ajustar largura/altura</span>
+</div>
+
+<div class="shell">
+  <!-- ===== TOPBAR ===== -->
+  <div class="topbar">
+    <div class="brand"><span class="lion">NF</span> NuFws <b>Furtado</b></div>
+    <div class="search"><span class="ic" data-i="search"></span><input placeholder="Buscar sistema ou colar endereço…"><span class="kbd">Enter</span></div>
+    <div class="tbright"><span class="ic" data-i="bell"></span> Notificações <span class="avatar"><span class="ic" data-i="user"></span></span> Conta</div>
+  </div>
+
+  <!-- ===== CORPO ===== -->
+  <div class="body" id="body">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="cap">Trabalho</div>
+      <div class="nav active"><span class="ic" data-i="home"></span><span class="lbl">Início</span></div>
+      <div class="nav"><span class="ic" data-i="compass"></span><span class="lbl">Navegação</span></div>
+      <div class="nav"><span class="ic" data-i="search"></span><span class="lbl">Análise</span></div>
+      <div class="nav"><span class="ic" data-i="layers"></span><span class="lbl">Vários processos</span></div>
+      <div class="nav"><span class="ic" data-i="sparkles"></span><span class="lbl">IA Jurídica</span></div>
+      <!-- Prazos/Agenda saíram do menu (estavam duplicados com o painel direito) -->
+      <div class="cap">Gestão</div>
+      <div class="nav soon-item"><span class="ic" data-i="briefcase"></span><span class="lbl">Processos</span><span class="soon">em breve</span></div>
+      <div class="nav soon-item"><span class="ic" data-i="folder"></span><span class="lbl">Documentos</span><span class="soon">em breve</span></div>
+      <div class="nav soon-item"><span class="ic" data-i="users"></span><span class="lbl">Clientes</span><span class="soon">em breve</span></div>
+      <div class="cap">Sistema</div>
+      <div class="nav"><span class="ic" data-i="sliders"></span><span class="lbl">Personalização</span></div>
+      <div class="nav"><span class="ic" data-i="settings"></span><span class="lbl">Configurações</span></div>
+      <div class="nav"><span class="ic" data-i="grid"></span><span class="lbl">Central de Sistemas</span></div>
+    </nav>
+
+    <div class="rz" data-rz="side"></div>
+
+    <!-- CENTRO -->
+    <div class="center">
+      <div class="chead"><h1><span class="ic" data-i="compass"></span> Navegação Judicial</h1><p>Acesse e gerencie os sistemas jurídicos em um só lugar.</p></div>
+      <div class="tabs"><div class="tab active">PJe TRT4 — 1º Grau</div><div class="tab">JusBrasil</div><div class="tab">+ Nova aba</div></div>
+      <div class="urlbar">
+        <button class="iconbtn"><span class="ic" data-i="cl"></span></button>
+        <button class="iconbtn"><span class="ic" data-i="cr"></span></button>
+        <button class="iconbtn"><span class="ic" data-i="reload"></span></button>
+        <div class="ub"><span class="ic" data-i="lock"></span> https://pje.trt4.jus.br/consultaprocessual/</div>
+        <button class="iconbtn"><span class="ic" data-i="star"></span></button>
+        <button class="iconbtn"><span class="ic" data-i="ext"></span></button>
+        <button class="iconbtn"><span class="ic" data-i="max"></span></button>
+      </div>
+      <div class="sysbar"><span class="lab">Central de sistemas</span>
+        <span class="sys"><span class="dot"></span>PJe 1º grau</span><span class="sys"><span class="dot"></span>PJe 2º grau</span>
+        <span class="sys"><span class="dot"></span>Consulta TRT4</span><span class="sys"><span class="dot"></span>TST</span>
+        <span class="sys"><span class="dot"></span>Jusbrasil</span><span class="sys"><span class="dot"></span>Escavador</span><span class="sys"><span class="dot"></span>DJEN</span>
+      </div>
+      <div class="webwrap">
+        <div class="web"><div class="tag">Área do navegador judicial<br><small>(no app real abre PJe / TST / Jusbrasil aqui)</small></div></div>
+        <div class="rz-v" data-rz="web"></div>
+        <div class="foco">
+          <div><div class="k">Processo em foco</div><div class="v g">0021234-56.2023.5.04.0001</div></div>
+          <div><div class="k">Reclamante</div><div class="v">João da Silva</div></div>
+          <div><div class="k">Reclamada</div><div class="v">Empresa XYZ Ltda</div></div>
+          <div><div class="k">Vara / Órgão</div><div class="v">1ª Vara do Trabalho de Porto Alegre</div></div>
+          <div style="flex:1"></div>
+          <button class="btn btn-sec" style="width:auto">Ver detalhes</button>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-sec" style="width:auto">Calcular prazo</button>
+        <button class="btn btn-sec" style="width:auto">Capturar dados</button>
+        <button class="btn btn-sec" style="width:auto">Analisar com IA</button>
+        <button class="btn btn-sec" style="width:auto">Adicionar à agenda</button>
+        <button class="btn btn-sec" style="width:auto">Abrir em nova aba</button>
+      </div>
+    </div>
+
+    <div class="rz" data-rz="panel"></div>
+
+    <!-- PAINEL DIREITO -->
+    <aside class="panel">
+      <div class="phead"><h2><span class="ic" data-i="calendar"></span> Prazo &amp; Agenda</h2><button class="iconbtn"><span class="ic" data-i="cr"></span></button></div>
+      <div class="ptabs"><button class="ptab active">Prazo</button><button class="ptab">Agenda</button><button class="ptab">IA</button></div>
+      <div class="pbody">
+        <div class="grid2">
+          <div><label>Data da intimação</label><input placeholder="dd/mm/aaaa"></div>
+          <div><label>Tipo de prazo</label><select><option>Dias úteis</option><option>Dias corridos</option></select></div>
+          <div><label>Quantidade de dias</label><input value="8"></div>
+          <div><label>Considerar feriados</label><select><option>Nacionais e estaduais</option></select></div>
+        </div>
+        <button class="btn btn-primary">Calcular prazo</button>
+        <div class="result"><div class="lab">Vencimento em</div><div class="big">22/05/2024</div><div style="color:var(--txt2);font-size:11.5px">quarta-feira · faltam 8 dias úteis</div></div>
+        <div class="row"><button class="btn btn-sec">Adicionar à agenda</button></div>
+        <div class="row"><button class="btn btn-ghost">Criar lembrete</button><button class="btn btn-ghost">Exportar .ics</button><button class="btn btn-ghost">Copiar</button></div>
+        <div class="sectitle">Próximos prazos</div>
+        <div class="empty">Nenhum prazo salvo ainda.</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// Ícones (SVG inline simples) — edite/adicione se quiser
+var I={
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ sparkles:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>',
+ sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 2h-5l-.3 2.4a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.4h5l.3-2.4a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1Z"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+ calendar:'<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+ user:'<path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>',
+ lock:'<rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ reload:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
+ cl:'<path d="m15 6-6 6 6 6"/>', cr:'<path d="m9 6 6 6-6 6"/>',
+ star:'<path d="m12 3 2.9 6 6.1.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20.3l1.1-6.1L3 9.9 9.1 9 12 3Z"/>',
+ ext:'<path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+ max:'<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/>'
+};
+document.querySelectorAll('[data-i]').forEach(function(e){var n=e.getAttribute('data-i');if(I[n])e.innerHTML='<svg viewBox="0 0 24 24">'+I[n]+'</svg>';});
+
+// Persistência de tamanhos
+var root=document.documentElement;
+['sidew','panelw'].forEach(function(k){var v=localStorage.getItem('mk_'+k);if(v)root.style.setProperty('--'+k,v);});
+
+// Divisórias arrastáveis (largura sidebar/painel + altura web)
+function dragResizer(rz){
+ var type=rz.getAttribute('data-rz'),drag=false;
+ rz.addEventListener('mousedown',function(){drag=true;rz.classList.add('drag');document.body.style.userSelect='none';});
+ window.addEventListener('mousemove',function(e){
+   if(!drag)return;
+   if(type==='side'){var w=Math.max(62,Math.min(320,e.clientX-rz.getBoundingClientRect().width));root.style.setProperty('--sidew',w+'px');}
+   if(type==='panel'){var p=document.querySelector('.panel');var w=Math.max(300,Math.min(680,p.getBoundingClientRect().right-e.clientX));root.style.setProperty('--panelw',w+'px');}
+   if(type==='web'){var web=document.querySelector('.web');var h=Math.max(140,e.clientY-web.getBoundingClientRect().top);web.style.flex='none';web.style.height=h+'px';}
+ });
+ window.addEventListener('mouseup',function(){if(!drag)return;drag=false;rz.classList.remove('drag');document.body.style.userSelect='';
+   localStorage.setItem('mk_sidew',getComputedStyle(root).getPropertyValue('--sidew').trim());
+   localStorage.setItem('mk_panelw',getComputedStyle(root).getPropertyValue('--panelw').trim());});
+}
+document.querySelectorAll('[data-rz]').forEach(dragResizer);
+
+// Trocar abas internas do painel (visual)
+document.querySelectorAll('.ptab').forEach(function(t){t.onclick=function(){document.querySelectorAll('.ptab').forEach(function(x){x.classList.remove('active')});t.classList.add('active');};});
+</script>
+</body>
+</html>
